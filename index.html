@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Product list with cart</title>
+</head>
+<body>
+
+  <div class="page-layout">
+
+    <!-- Products -->
+    <main class="products-section">
+      <h1>Desserts</h1>
+      <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- Cart -->
+    <aside class="cart-section">
+      <h2 id="cartTitle">Your Cart (0)</h2>
+
+      <!-- Empty state -->
+      <div class="cart-empty" id="cartEmpty">
+        <img
+          src="./assets/images/illustration-empty-cart.svg"
+          alt="Empty cart illustration"
+        >
+        <p>Your added items will appear here</p>
+      </div>
+
+      <!-- Cart items (populated by JS) -->
+      <div class="cart-items" id="cartItems"></div>
+
+      <!-- Footer: total + confirm (shown by JS when cart has items) -->
+      <div class="cart-footer" id="cartFooter">
+        <div class="order-total-row">
+          <span class="order-total-label">Order Total</span>
+          <span class="order-total-amount" id="orderTotal">$0.00</span>
+        </div>
+
+        <div class="carbon-badge">
+          <img
+            src="./assets/images/icon-carbon-neutral.svg"
+            alt=""
+            aria-hidden="true"
+          >
+          <p>This is a <strong>carbon-neutral</strong> delivery</p>
+        </div>
+
+        <button class="btn-confirm" id="btnConfirm">Confirm Order</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalHeading"
+  >
+    <div class="modal">
+      <img
+        src="./assets/images/icon-order-confirmed.svg"
+        alt=""
+        aria-hidden="true"
+        class="modal-icon"
+      >
+      <h2 id="modalHeading">Order<br>Confirmed</h2>
+      <p class="modal-sub">We hope you enjoy your food!</p>
+      <div class="modal-items" id="modalItems"></div>
+      <button class="btn-new-order" id="btnNewOrder">Start New Order</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
